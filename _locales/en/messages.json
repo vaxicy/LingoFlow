@@ -16,8 +16,7 @@
     "description": "Popup bottom tab: dictionary + vocabulary page"
   },
   "description": {
-    "message": "Foreign Web Reader with selection & full-page translation. Supports multiple translation engines with customizable UI themes.",
-    "description": "Extension description (English)"
+    "message": "Read foreign websites and videos in your language: bilingual pages, selection lookup and synced YouTube subtitles."
   },
   "app_name": {
     "message": "LingoFlow - Reading Assistant",

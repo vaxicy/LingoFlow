@@ -16,8 +16,7 @@
     "description": "Pestaña inferior del popup: diccionario + vocabulario"
   },
   "description": {
-    "message": "Lector de webs extranjeras con traducción de selección y de página completa. Compatible con varios motores de traducción y temas de interfaz personalizables.",
-    "description": "Extension description (Spanish)"
+    "message": "Lee webs y vídeos en tu idioma: páginas bilingües, traducción al seleccionar y subtítulos de YouTube sincronizados."
   },
   "app_name": {
     "message": "LingoFlow - Asistente de lectura",

@@ -16,8 +16,7 @@
     "description": "Popup 底部标签：词典 + 生词本"
   },
   "description": {
-    "message": "外文网站阅读助手。支持划词翻译、全文翻译和双语模式，多引擎可选，自定义界面风格。",
-    "description": "扩展描述（中文）"
+    "message": "用母语读外文网页和视频：双语对照、划词翻译，YouTube 字幕同步显示，原文随时可切回。"
   },
   "app_name": {
     "message": "LingoFlow - 外文网站阅读助手",
