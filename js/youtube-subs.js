@@ -39,12 +39,11 @@
     targetLang: 'zh',
     uiLang: 'zh',
 
-    // ===== 英文稳定窗 + 中文变暗等待 =====
+    // ===== 英文稳定窗 =====
     // 英文：ASR 逐词吐字，稳定窗收口后整行出现（不逐词弹）。
-    // 中文：行变化时不清空，把旧译文标为 stale（变暗），新译文到达后恢复。
+    // 中文：行变化时不清空旧译文，新译文到达后直接替换（不做任何透明度变化）。
     stableTimer: null,
     growStart: 0,
-    stale: false,
 
     noBaseNotified: false,
     baseFailCount: 0,
@@ -400,8 +399,8 @@
     }, wait);
   }
 
-  // 稳定后的整行才进入渲染/翻译。中文不再"清空等待"：
-  // 行变了就把旧译文标为 stale（变暗），新译文到达后恢复并淡入。
+  // 稳定后的整行才进入渲染/翻译。中文不清空：旧译文一直显示，
+  // 新译文到达后直接整句替换（无透明度变化，观感自然）。
   function commitLine(text) {
     if (!state.running) return;
     if (state.clearTimer) { clearTimeout(state.clearTimer); state.clearTimer = null; }
@@ -414,7 +413,6 @@
     if (!shouldTranslate(text)) {
       state.token += 1;
       state.lastDst = '';
-      state.stale = false;
       renderLines();
       return;
     }
@@ -422,15 +420,11 @@
     const key = state.targetLang + '\u0001' + text;
     const token = ++state.token;
 
-    // 英文行变了 → 当前中文属于上一行，标为过时（变暗显示，不清空、不留白）
-    if (changed) state.stale = true;
-
     // 双语模式：原文立即可见；仅译文模式不画原文
     if (state.content === 'dual') renderLines();
 
     if (state.lru.has(key)) {
       state.lastDst = state.lru.get(key);
-      state.stale = false;
       renderLines();
       return;
     }
@@ -445,7 +439,6 @@
           if (!dst) return;
           remember(key, dst);
           state.lastDst = dst;
-          state.stale = false;
           renderLines();
           patchUntranslated(text, key); // 有英文残留就局部补翻
         }
@@ -577,8 +570,6 @@
     srcEl.hidden = !showSrc;
     dstEl.textContent = showDst ? state.lastDst : '';
     dstEl.hidden = !showDst;
-    // stale = 这行中文对应的是上一句英文（新译文还没到）→ 变暗提示，不清空、不留白
-    dstEl.classList.toggle('is-stale', showDst && state.stale === true);
 
     ov.hidden = !(showSrc || showDst);
 
