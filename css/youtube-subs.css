@@ -75,6 +75,13 @@ html.lf-yt-subs-on .ytp-caption-window-container .caption-window {
     0 0 4px rgba(0, 0, 0, 0.95),
     0 2px 8px rgba(0, 0, 0, 0.95),
     0 0 16px rgba(0, 0, 0, 0.65);
+  /* 新译文到达时淡入；等译文期间旧译文变暗（.is-stale），永远不留空白 */
+  transition: opacity 160ms ease;
+}
+
+/* 这行中文还对应着上一句英文（新译文在途中）→ 变暗提示，而不是清空留白 */
+#lf-yt-subs .lf-yt-dst.is-stale {
+  opacity: 0.45;
 }
 
 #lf-yt-subs .lf-yt-src[hidden],
