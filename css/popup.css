@@ -1177,6 +1177,69 @@ body[data-theme="light"] .secret-toggle.is-revealed {
   color: #496dff;
 }
 
+/* ==== API Key 测试连接按钮 + 行内状态 ==== */
+.api-test-button {
+  flex: none;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--lf-border);
+  background:
+    linear-gradient(180deg, rgba(124, 108, 255, 0.16), rgba(124, 108, 255, 0.05)),
+    rgba(16, 22, 43, 0.6);
+  color: var(--lf-text);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 120ms ease, background 120ms ease, border-color 120ms ease, opacity 120ms ease;
+}
+
+.api-test-button:hover:not(:disabled) {
+  border-color: var(--lf-border-strong);
+  background:
+    linear-gradient(180deg, rgba(124, 108, 255, 0.26), rgba(124, 108, 255, 0.10)),
+    rgba(16, 22, 43, 0.7);
+}
+
+.api-test-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+body[data-theme="light"] .api-test-button {
+  background: rgba(255, 255, 255, 0.95);
+  color: #4b4fa8;
+  border-color: rgba(124, 108, 255, 0.28);
+}
+
+body[data-theme="light"] .api-test-button:hover:not(:disabled) {
+  background: rgba(124, 108, 255, 0.12);
+}
+
+.api-test-status {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--lf-muted);
+}
+
+.api-test-status.is-ok {
+  color: #47d18a;
+}
+
+.api-test-status.is-error {
+  color: #ff7a7a;
+}
+
+body[data-theme="light"] .api-test-status.is-ok {
+  color: #168a53;
+}
+
+body[data-theme="light"] .api-test-status.is-error {
+  color: #c62828;
+}
+
 /* ==== 自定义模型内联输入框（替代弹窗） ==== */
 .model-custom-input {
   width: 100%;

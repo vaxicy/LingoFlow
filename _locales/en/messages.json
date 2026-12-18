@@ -1377,5 +1377,50 @@
   },
   "yt_subs_preload_off": {
     "message": "Line by line (live)"
+  },
+  "api_key_test": {
+    "message": "Test Connection"
+  },
+  "api_key_testing": {
+    "message": "Testing…"
+  },
+  "api_key_test_empty": {
+    "message": "Enter an API Key first."
+  },
+  "api_key_test_no_model": {
+    "message": "Enter a model name first."
+  },
+  "api_key_test_ok": {
+    "message": "Connected · $1 · $2 ms"
+  },
+  "api_key_test_err_empty_key": {
+    "message": "Enter an API Key first."
+  },
+  "api_key_test_err_empty_model": {
+    "message": "Enter a model name first."
+  },
+  "api_key_test_err_invalid_key": {
+    "message": "Invalid API Key or no permission (401/403)."
+  },
+  "api_key_test_err_insufficient_balance": {
+    "message": "Insufficient balance (402)."
+  },
+  "api_key_test_err_model_not_found": {
+    "message": "Model not found or unavailable (404)."
+  },
+  "api_key_test_err_rate_limited": {
+    "message": "Too many requests. Try again later (429)."
+  },
+  "api_key_test_err_server_error": {
+    "message": "SiliconFlow service error. Try again later."
+  },
+  "api_key_test_err_timeout": {
+    "message": "Connection timed out after 8s."
+  },
+  "api_key_test_err_network": {
+    "message": "Cannot reach SiliconFlow. Check your network."
+  },
+  "api_key_test_bad_response": {
+    "message": "Unexpected response from SiliconFlow."
   }
 }

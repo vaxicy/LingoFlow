@@ -367,6 +367,72 @@ function ensureYtBaseTrack(sender, targetLang, wantLang, sendResponse) {
   });
 }
 
+// ======================== SiliconFlow 连通性测试 ========================
+// 用当前输入框里的 key/model 发一次极小请求，只验证可用性：
+// - 不写 storage、不弹提示、不打印 key 或响应正文
+// - 只返回 normalized code + 状态码 + 耗时，文案由设置页 i18n 负责
+function testSiliconFlow(apiKey, model, sendResponse) {
+  const key = String(apiKey || '').trim();
+  const selectedModel = String(model || '').trim();
+  const startedAt = Date.now();
+
+  if (!key || !selectedModel) {
+    sendResponse({ ok: false, code: !key ? 'empty_key' : 'empty_model', latencyMs: 0 });
+    return;
+  }
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+
+  fetch('https://api.siliconflow.cn/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${key}`
+    },
+    body: JSON.stringify({
+      model: selectedModel,
+      messages: [{ role: 'user', content: 'ping' }],
+      temperature: 0,
+      max_tokens: 1,
+      stream: false,
+      enable_thinking: false
+    }),
+    signal: controller.signal
+  })
+    .then(async response => {
+      clearTimeout(timer);
+      let data = null;
+      try { data = await response.json(); } catch (_) {}
+      const latencyMs = Date.now() - startedAt;
+
+      if (!response.ok) {
+        const status = response.status;
+        let code = 'bad_response';
+        if (status === 401 || status === 403) code = 'invalid_key';
+        else if (status === 402) code = 'insufficient_balance';
+        else if (status === 404) code = 'model_not_found';
+        else if (status === 429) code = 'rate_limited';
+        else if (status >= 500) code = 'server_error';
+        sendResponse({ ok: false, code, status, latencyMs });
+        return;
+      }
+
+      const choice = data && data.choices && data.choices[0];
+      if (!choice || !choice.message) {
+        sendResponse({ ok: false, code: 'bad_response', status: response.status, latencyMs });
+        return;
+      }
+
+      sendResponse({ ok: true, model: selectedModel, latencyMs });
+    })
+    .catch(error => {
+      clearTimeout(timer);
+      const code = error && error.name === 'AbortError' ? 'timeout' : 'network';
+      sendResponse({ ok: false, code, latencyMs: Date.now() - startedAt });
+    });
+}
+
 // Listen for messages from content script or popup
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   switch (request.action) {
@@ -387,6 +453,11 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     case 'lf_ping':
       sendResponse({ ok: true });
       break;
+
+    // 设置页：测试 SiliconFlow API Key / 当前模型是否可用
+    case 'lf_test_siliconflow':
+      testSiliconFlow(request.apiKey, request.model, sendResponse);
+      return true;
 
     case 'lookup_dictionary':
       startDictionaryLookup(request.text, request.targetLang, sendResponse);

@@ -1377,5 +1377,50 @@
   },
   "yt_subs_preload_off": {
     "message": "逐句实时"
+  },
+  "api_key_test": {
+    "message": "测试连接"
+  },
+  "api_key_testing": {
+    "message": "测试中…"
+  },
+  "api_key_test_empty": {
+    "message": "请先填写 API Key。"
+  },
+  "api_key_test_no_model": {
+    "message": "请先填写模型名称。"
+  },
+  "api_key_test_ok": {
+    "message": "连接成功 · $1 · $2 毫秒"
+  },
+  "api_key_test_err_empty_key": {
+    "message": "请先填写 API Key。"
+  },
+  "api_key_test_err_empty_model": {
+    "message": "请先填写模型名称。"
+  },
+  "api_key_test_err_invalid_key": {
+    "message": "API Key 无效或没有权限（401/403）。"
+  },
+  "api_key_test_err_insufficient_balance": {
+    "message": "账户余额不足（402）。"
+  },
+  "api_key_test_err_model_not_found": {
+    "message": "模型不存在或不可用（404）。"
+  },
+  "api_key_test_err_rate_limited": {
+    "message": "请求过于频繁，请稍后重试（429）。"
+  },
+  "api_key_test_err_server_error": {
+    "message": "SiliconFlow 服务异常，请稍后重试。"
+  },
+  "api_key_test_err_timeout": {
+    "message": "连接超时（8 秒）。"
+  },
+  "api_key_test_err_network": {
+    "message": "无法连接 SiliconFlow，请检查网络。"
+  },
+  "api_key_test_bad_response": {
+    "message": "SiliconFlow 返回了异常响应。"
   }
 }

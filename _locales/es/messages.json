@@ -1377,5 +1377,50 @@
   },
   "yt_subs_preload_off": {
     "message": "Línea a línea (en vivo)"
+  },
+  "api_key_test": {
+    "message": "Probar conexión"
+  },
+  "api_key_testing": {
+    "message": "Probando…"
+  },
+  "api_key_test_empty": {
+    "message": "Introduce primero una clave API."
+  },
+  "api_key_test_no_model": {
+    "message": "Introduce primero un modelo."
+  },
+  "api_key_test_ok": {
+    "message": "Conectado · $1 · $2 ms"
+  },
+  "api_key_test_err_empty_key": {
+    "message": "Introduce primero una clave API."
+  },
+  "api_key_test_err_empty_model": {
+    "message": "Introduce primero un modelo."
+  },
+  "api_key_test_err_invalid_key": {
+    "message": "Clave API inválida o sin permisos (401/403)."
+  },
+  "api_key_test_err_insufficient_balance": {
+    "message": "Saldo insuficiente (402)."
+  },
+  "api_key_test_err_model_not_found": {
+    "message": "Modelo no encontrado o no disponible (404)."
+  },
+  "api_key_test_err_rate_limited": {
+    "message": "Demasiadas solicitudes. Inténtalo más tarde (429)."
+  },
+  "api_key_test_err_server_error": {
+    "message": "Error del servicio de SiliconFlow. Inténtalo más tarde."
+  },
+  "api_key_test_err_timeout": {
+    "message": "La conexión agotó el tiempo de espera (8 s)."
+  },
+  "api_key_test_err_network": {
+    "message": "No se puede conectar con SiliconFlow. Revisa tu red."
+  },
+  "api_key_test_bad_response": {
+    "message": "SiliconFlow devolvió una respuesta inesperada."
   }
 }

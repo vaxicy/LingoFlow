@@ -771,7 +771,90 @@ function initPanels() {
     initSettingsPanel();
     initSecretToggles();
     initModelCustomRowToggles();
+    initSiliconFlowTest();
   }
+}
+
+// SiliconFlow「测试连接」：用输入框里的 key + 当前模型做一次真实请求。
+// 不保存设置、不打印 key；测试期间按钮禁用，结果只显示在行内状态。
+function initSiliconFlowTest() {
+  const btn = document.getElementById('popup-siliconflow-test');
+  const statusEl = document.getElementById('popup-siliconflow-test-status');
+  if (!btn || !statusEl) return;
+
+  const keyInput = document.getElementById('popup-siliconflow-key');
+  const modelSelect = document.getElementById('popup-siliconflow-model');
+  const customInput = document.getElementById('popup-siliconflow-model-custom-input');
+
+  const setStatus = (text, kind) => {
+    statusEl.hidden = false;
+    statusEl.textContent = text || '';
+    statusEl.classList.toggle('is-ok', kind === 'ok');
+    statusEl.classList.toggle('is-error', kind === 'error');
+  };
+
+  const clearStatus = () => {
+    statusEl.hidden = true;
+    statusEl.textContent = '';
+    statusEl.classList.remove('is-ok', 'is-error');
+  };
+
+  [keyInput, modelSelect, customInput].forEach(el => {
+    if (!el) return;
+    el.addEventListener('input', clearStatus);
+    el.addEventListener('change', clearStatus);
+  });
+
+  btn.addEventListener('click', () => {
+    if (btn.disabled) return;
+
+    const apiKey = String(keyInput?.value || '').trim();
+    if (!apiKey) {
+      setStatus(getMessage('api_key_test_empty'), 'error');
+      return;
+    }
+
+    const selected = String(modelSelect?.value || '').trim();
+    const model = selected === '__custom__'
+      ? String(customInput?.value || '').trim()
+      : selected;
+    if (!model) {
+      setStatus(getMessage('api_key_test_no_model'), 'error');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = getMessage('api_key_testing');
+    setStatus(getMessage('api_key_testing'), '');
+
+    try {
+      chrome.runtime.sendMessage(
+        { action: 'lf_test_siliconflow', apiKey: apiKey, model: model },
+        (res) => {
+          btn.disabled = false;
+          btn.textContent = getMessage('api_key_test');
+          if (chrome.runtime.lastError) {
+            setStatus(getMessage('api_key_test_network'), 'error');
+            return;
+          }
+
+          if (res && res.ok) {
+            setStatus(getMessage('api_key_test_ok', [res.model || model, String(res.latencyMs || 0)]), 'ok');
+            return;
+          }
+
+          const code = (res && res.code) || 'bad_response';
+          const key = 'api_key_test_err_' + code;
+          const msg = getMessage(key);
+          setStatus(msg !== key ? msg : getMessage('api_key_test_bad_response'), 'error');
+        }
+      );
+    } catch (_) {
+      btn.disabled = false;
+      btn.textContent = getMessage('api_key_test');
+      setStatus(getMessage('api_key_test_network'), 'error');
+    }
+  });
 }
 
 // 眼睛按钮：切换 input type=password <-> text
